@@ -1,0 +1,38 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Julien</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#1d3f8f">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#14213d;--blue:#1d3f8f;--line:#d9deec}
+[data-t=dark]{--bg:#0e1630;--card:#18234a;--ink:#eef1fb;--blue:#8fa9ff;--line:#2b3866}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:3px solid var(--blue)}header img{width:44px}header b{font:600 24px Georgia,serif;flex:1}
+main{flex:1;overflow:auto;padding:16px}section{display:none}section.on{display:flex;flex-direction:column;gap:10px;min-height:100%}
+header,main,nav{width:100%;max-width:760px;margin:0 auto}nav{display:flex;border-top:1px solid var(--line)}nav button{flex:1;border:0;border-radius:0;background:none;padding:14px 0}nav .on{color:var(--blue);font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.m{max-width:85%;padding:10px 14px;border-radius:18px;background:var(--card);white-space:pre-wrap;align-self:flex-start}.me{align-self:flex-end;background:#1d3f8f;color:#fff}
+.m small{display:block;text-decoration:underline;opacity:.7;margin-top:4px}
+#bar{display:flex;gap:6px;position:sticky;bottom:-16px;background:var(--bg);padding:8px 0;margin-top:auto}#bar input{flex:1;min-width:0}
+#face{width:210px;margin:8px auto;border-radius:50%;border:6px solid var(--line)}#face.talk{border-color:#e1495b}#face.hear{border-color:#1faa59}
+.c{text-align:center}.row{display:flex;justify-content:center;gap:14px;margin-top:auto}
+#call,#end{width:96px;height:96px;border-radius:50%;border:0;color:#fff;font-size:36px}#call{background:#1faa59}#end{background:#d93a4a}
+details{background:var(--card);border-radius:12px;padding:10px}label{display:grid;gap:4px}[hidden]{display:none!important}
+</style></head><body>
+<header><img src="icon.svg" alt="Julien"><b>Julien</b><button id="theme" aria-label="Donker of licht">◐</button></header>
+<main>
+<section id="bel" class="on"><img id="face" src="icon.svg" alt="Julien"><p id="state" class="c">Tik op groen om te bellen</p><p id="heard" class="c"></p><p id="said" class="c"></p>
+<div class="row"><button id="mute" hidden>🎤 Micro aan</button><button id="call" aria-label="Bellen">📞</button><button id="end" hidden aria-label="Ophangen">✖</button><button id="cut" hidden>✋ Onderbreek</button></div></section>
+<section id="chat"><div id="log" style="display:contents"></div><div id="bar"><button id="mic" aria-label="Inspreken">🎤</button><input id="txt" placeholder="Écris à Julien…"><button id="send">Stuur</button></div></section>
+<section id="mem"></section>
+<section id="set">
+<label>Waar draait de AI?<select id="engine"><option value="server">Server (Groq of eigen pc)</option><option value="phone">Op dit toestel (laptop, niet op Exynos-gsm)</option></select></label>
+<label>Serveradres<input id="url"></label><label>API-sleutel (leeg bij eigen pc)<input id="key" type="password"></label>
+<button id="models">Modellen ophalen</button><label>Model<select id="model"></select></label>
+<label>Franse stem<select id="voice"></select></label><label>Spreeksnelheid<input id="rate" type="range" min="0.6" max="1.2" step="0.05"></label>
+<label><span><input id="phones" type="checkbox"> Oortjes in: onderbreken met mijn stem</span></label>
+<label><span><input id="init" type="checkbox"> Julien mag zelf beginnen</span></label>
+<label><span><input id="save" type="checkbox"> Nieuwe gesprekken onthouden</span></label>
+<button id="exp">Back-up opslaan</button><label>Back-up terugzetten<input id="imp" type="file" accept=".json"></label><p id="info"></p></section>
+</main>
+<nav><button data-p="bel" class="on">Bellen</button><button data-p="chat">Chat</button><button data-p="mem">Geheugen</button><button data-p="set">Instellingen</button></nav>
+<script type="module" src="app.js"></script></body></html>
